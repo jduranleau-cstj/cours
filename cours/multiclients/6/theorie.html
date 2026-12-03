@@ -1,0 +1,82 @@
+<link rel="stylesheet" href="../../cours/multiclients/style.css">
+
+<div class="slide center intro">
+    <h1>Systèmes multiclients</h1>
+    <h2>Cours 06</h2>
+</div>
+
+<div class="slide">
+    <h1>Sujets de la semaine</h1>
+    <div class="planning">
+        <ul>
+            <li>GraphQL côté serveur</li>
+        </ul>
+    </div>
+</div>
+
+<div class="slide center">
+    <h1>Installation d'un serveur</h1>
+    <p><a href="https://www.apollographql.com/docs/apollo-server/getting-started" target="_blank">Avec Apollo Server</a></p>
+</div>
+
+<div class="slide center">
+    <h1>Extension VSC</h1>
+    <p>GraphQL: Syntax Highlighting</p>
+</div>
+
+<div class="slide">
+    <h1>Les typedefs</h1>
+    <p>Les typedefs du serveur définissent tous <strong>les types</strong> et <strong>requêtes</strong> qui peuvent être utilisés.</p>
+    <pre style="font-size: 0.7rem"><code class="language-javascript">export const typedefs = `#graphql
+
+    type Query {
+        games: [Game!]!
+    }
+    
+    type Game {
+        id: ID!
+        title: String!
+    }
+`</pre></code>
+</div>
+
+<div class="slide">
+    <h1>Les resolvers</h1>
+    <p>Les "resolvers" sont les fonctions qui récupèrent ou modifient les données.</p>
+    <pre style="font-size: 0.7rem"><code class="language-javascript">export const resolvers = {
+    Query: {
+        games: () => {
+            return [{ id: "1", title: "Celeste" },]
+        }
+    }
+}</pre></code>
+</div>
+
+<div class="slide">
+    <h1>Les mutations</h1>
+    <p>Les mutations sont les requêtes qui permettent d'ajouter, modifier ou supprimer des données.</p>
+    <pre style="font-size: 0.7rem"><code class="language-javascript">type Mutation {
+    ajoutLivre(livre: AjoutLivreInput): ID!
+}
+
+input AjoutLivreInput {
+    titre: String!
+    auteur_id: ID
+}</pre></code>
+</div>
+
+<div class="slide">
+    <h1>Exemple Javascript</h1>
+    <p>Exemple pour récupérer des données GraphQL avec Javascript</p>
+    <pre style="font-size: 0.7rem"><code class="language-javascript">async function graphql(url, query, variables = {}) {
+    const response = await fetch(url, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ query, variables })
+    })
+
+    const json = await response.json()
+
+    return json
+}</code></pre>
+</div>
